@@ -119,10 +119,6 @@ The Packet Tracer simulation shows successful ICMP transmissions between the tes
 
 The lab helps demonstrate how VLAN information is managed across multiple switches using different VTP modes.
 
-## Software Used
-
-- Cisco Packet Tracer 9.0.1
-
 ## Learning Outcome
 
 Through this lab, I gained practical experience with VTP configuration and its different operating modes. I also developed a better understanding of VLAN management, VLAN propagation, trunk connectivity, and switch-to-switch communication in a multi-switch network.
