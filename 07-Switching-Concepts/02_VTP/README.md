@@ -50,9 +50,9 @@ Three VLANs are used throughout the network.
 
 | VLAN ID | VLAN Name |
 |---|---|
-| 10 | VLAN IT |
-| 20 | VLAN HR |
-| 30 | VLAN Admin |
+| 10 | IT |
+| 20 | HR |
+| 30 | Admin |
 
 ### End Device Distribution
 
