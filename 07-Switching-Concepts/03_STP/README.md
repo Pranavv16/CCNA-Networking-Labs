@@ -28,9 +28,10 @@ Devices Used
 
 ## 🌐 IP Addressing Table
 
-Device| IP Address| Subnet Mask
-PC1| 192.168.1.1| 255.255.255.0
-PC2| 192.168.1.2| 255.255.255.0
+| Device | IP Address  | Subnet Mask   |
+| ------ | ----------- | ------------- |
+|  PC1   | 192.168.1.1 | 255.255.255.0 |
+|  PC2   | 192.168.1.2 | 255.255.255.0 |
 
 ## Configure Root Bridge Priority
 
@@ -42,10 +43,11 @@ spanning-tree vlan 1 priority 4096
 This configuration gives SW1 a lower bridge priority, making it the Root Bridge, assuming no other switch has a lower Bridge ID.
 
 ## Verification Commands
-
+```bash
 show spanning-tree vlan 1
 show spanning-tree summary 
-show spanning-tree interface 
+show spanning-tree interface
+```
 ## 🔍 Lab Testing
 
 - Verified Root Bridge election.
