@@ -43,11 +43,9 @@ This configuration gives SW1 a lower bridge priority, making it the Root Bridge,
 
 ## Verification Commands
 
-show spanning-tree
 show spanning-tree vlan 1
-show spanning-tree root
-show spanning-tree blockedports
-
+show spanning-tree summary 
+show spanning-tree interface 
 ## 🔍 Lab Testing
 
 - Verified Root Bridge election.
