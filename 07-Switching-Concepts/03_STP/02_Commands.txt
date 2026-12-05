@@ -1,0 +1,49 @@
+===================================================
+SPANNING TREE PROTOCOL (STP) CONFIGURATION COMMANDS
+
+1. CONFIGURE HOSTNAMES
+
+SW1:
+
+enable
+configure terminal
+hostname Sw1
+
+SW2:
+enable
+configure terminal
+hostname Sw2
+
+SW3:
+enable
+configure terminal
+hostname Sw3
+
+2. CONFIGURE ROOT BRIDGE (ON SW1)
+
+configure terminal
+spanning-tree vlan 1 priority 4096
+
+3. VERIFY STP CONFIGURATION
+
+show spanning-tree
+show spanning-tree vlan 1
+show spanning-tree summary
+show spanning-tree interface
+show spanning-tree detail
+
+4. CONNECTIVITY TESTING
+
+From PC1:
+ping 192.168.1.2
+
+From PC2:
+ping 192.168.1.1
+
+
+5. SAVE CONFIGURATION (ON ALL SWITCHES)
+
+copy running-config startup-config
+
+==================================================
+END OF FILE
