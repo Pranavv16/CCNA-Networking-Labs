@@ -1,0 +1,48 @@
+=================================================================
+PORT-SECURITY CONFIGURATION COMMANDS.
+
+
+1.STICKY MAC ADDRESS CONFIG VIOLATION-RESTRICT (F0/1 - 10):
+ 
+interface range fa0/1-10
+switchport mode access
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation restrict
+switchport port-security mac-address sticky
+
+
+2.STICKY MAC ADDRESS CONFIG VIOLATION-SHUTDOWN (F0/11 - 20):
+
+interface range fa0/11-20
+switchport mode access
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation shutdown
+switchport port-security mac-address sticky
+
+
+3.STATIC MAC ADDRESS CONFIG VIOLATION-RESTRICT (F0/21):
+
+interface fa0/21
+switchport mode access
+switchport port-security
+switchport port-security mac-address < mac-address >
+switchport port-security maximum 1
+switchport port-security violation restrict
+
+
+4.STATIC MAC ADDRESS CONFIG VIOLATION-SHUTDOWN (F0/22):
+
+interface fa0/22
+switchport mode access
+switchport port-security
+switchport port-security maximum 1
+switchport port-security mac-address < mac-address >
+switchport port-security violation shutdown
+
+================================================================
+end
+
+
+
