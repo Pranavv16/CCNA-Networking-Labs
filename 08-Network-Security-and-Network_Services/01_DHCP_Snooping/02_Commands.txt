@@ -1,0 +1,10 @@
+DHCP SNOOPING CONFIGURATION COMMANDS
+
+ip dhcp snooping 
+ip dhcp snooping vlan 1
+interface fastethernet 0/1
+ip dhcp snooping trust 
+ip dhcp snooping limit rate 10
+
+end
+
