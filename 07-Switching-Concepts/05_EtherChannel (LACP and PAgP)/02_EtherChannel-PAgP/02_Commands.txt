@@ -1,0 +1,95 @@
+==================================================
+ETHERCHANNEL USING PAgP CONFIGURATION COMMANDS
+
+
+1. CREATE VLANS (ON BOTH SWITCHES)
+
+enable
+configure terminal
+
+vlan 10
+name SALES
+exit
+
+vlan 20
+name HR
+exit
+
+2. CONFIGURE ACCESS PORTS
+
+SW1:
+interface fa0/1
+switchport mode access
+switchport access vlan 10
+exit
+
+interface fa0/2
+switchport mode access
+switchport access vlan 20
+exit
+
+SW2:
+interface fa0/1
+switchport mode access
+switchport access vlan 10
+exit
+
+interface fa0/2
+switchport mode access
+switchport access vlan 20
+exit
+
+3. CONFIGURE PAgP ETHERCHANNEL
+
+SW1 (DESIRABLE MODE):
+
+interface range g/1-2
+switchport mode trunk
+channel-group 1 mode desirable
+exit
+
+SW2 (AUTO MODE):
+
+interface range g0/1-2
+switchport mode trunk
+channel-group 1 mode auto
+exit
+
+4. CONFIGURE PORT-CHANNEL
+
+ON BOTH SWITCHES:
+
+interface port-channel 1
+switchport mode trunk
+end
+
+5. VERIFICATION COMMANDS
+
+show etherchannel summary
+show etherchannel port-channel
+show pagp neighbor
+show interfaces port-channel 1
+show interfaces trunk
+show vlan brief
+show running-config
+
+6. CONNECTIVITY TESTING
+
+From PC1:
+ping 192.168.10.2
+
+From PC3:
+ping 192.168.10.1
+
+From PC2:
+ping 192.168.20.2
+
+From PC4:
+ping 192.168.20.1
+
+7. SAVE CONFIGURATION
+
+copy running-config startup-config
+
+==================================================
+END OF FILE
