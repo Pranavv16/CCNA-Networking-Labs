@@ -55,13 +55,14 @@ PAgP supports Desirable-Desirable and Desirable-Auto combinations.
 Configure Port-channel 1 as a trunk to carry VLAN 10 and VLAN 20 traffic between switches.
 
 ## Verification Commands
-
+```bash
 show etherchannel summary
 show etherchannel port-channel
 show pagp neighbor
 show interfaces port-channel 1
 show interfaces trunk
 show vlan brief
+```
 
 ## 🔍 Lab Testing
 
