@@ -36,7 +36,7 @@ The lab consists of two Cisco 2960 switches connected through two physical Ether
 |   PC3  |  10  | 192.168.10.2 | 255.255.255.0 |
 |   PC4  |  20  | 192.168.20.2 | 255.255.255.0 |
 
-⚙️ Configuration
+## ⚙️ Configuration
 
 1. Create VLANs
 
@@ -59,7 +59,6 @@ Configure Port-channel 1 as a trunk to carry VLAN 10 and VLAN 20 traffic between
 ```bash
 show etherchannel summary
 show etherchannel port-channel
-show lacp neighbor
 show interfaces port-channel 1
 show interfaces trunk
 show vlan brief
