@@ -1,0 +1,50 @@
+DHCP RELAY AGENT CONFIGURATION COMMANDS
+========================================================
+
+1. R1 COMMANDS:
+
+enable
+configure terminal
+
+hostname R1
+
+interface fastethernet0/0
+ip address 10.10.10.1 255.255.255.240
+no shutdown
+
+interface fastethernet0/1
+ip address 180.180.50.1 255.255.255.252
+no shutdown
+
+router eigrp 77
+network 10.10.10.0
+network 180.180.50.0
+
+
+2. R2 COMMANDS:
+
+enable
+configure terminal
+
+interface fastethernet0/0
+ip address 172.20.20.1 255.255.255.240
+no shutdown
+
+ip helper-address 10.10.10.2
+
+interface fastethernet0/1
+ip address 180.180.50.2 255.255.255.252
+no shutdown
+
+router eigrp 77
+network 172.20.20.0
+network 180.180.50.0
+
+
+3. CREATED 2 IP POOLS ON DHCP SERVER
+
+Branch 1 -  10.10.10.0 255.255.255.240
+Branch 2 -  172.20.20.0 255.255.255.240
+
+======================================================
+END
