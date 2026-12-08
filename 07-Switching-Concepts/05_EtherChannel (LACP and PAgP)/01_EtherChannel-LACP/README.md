@@ -1,4 +1,4 @@
-# EtherChannel Using LACP.
+# EtherChannel Using LACP
 
 ## 📌 Overview
 
