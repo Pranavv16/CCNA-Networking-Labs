@@ -12,28 +12,30 @@ I created two branches connected through two routers. The DHCP server is placed 
 
 The network consists of:
 
-2 Cisco Routers (R1 and R2)
-2 Switches
-1 DHCP Server
-7 PCs (3 in Branch 1 and 4 in Branch 2)
+ -2 Cisco Routers (R1 and R2)
+ -2 Switches
+ -1 DHCP Server
+ -7 PCs (3 in Branch 1 and 4 in Branch 2)
 
 ## 🌐 IP Addressing Scheme
 
 |    Device     | Network/IP Address |   Subnet Mask   |
-| R1 (Branch 1) |    	10.10.10.1	   | 255.255.255.240 |
+|  ------------ |  ----------------- |  -------------  |
+| R1 (Branch 1) |    	10.10.10.1	    | 255.255.255.240 |
 |  DHCP Server  |	    10.10.10.2     | 255.255.255.240 |
-| R2 (Branch 2) |   	172.20.20.1	   | 255.255.255.240 | 
-|    R1 WAN	    |     180.180.50.1	 | 255.255.255.252 |
-|    R2 WAN	    |     180.180.50.2	 | 255.255.255.252 |
+| R2 (Branch 2) |   	172.20.20.1	    | 255.255.255.240 | 
+|    R1 WAN	    |     180.180.50.1	  | 255.255.255.252 |
+|    R2 WAN	    |     180.180.50.2	  | 255.255.255.252 |
 |   Branch 1    |  Net  10.10.10.0   | 255.255.255.240 |
 |   Branch 2    |  Net  172.20.20.0  | 255.255.255.240 |
 
 ## ⚙️ Technologies Used
-Cisco Packet Tracer
-DHCP (Dynamic Host Configuration Protocol)
-DHCP Relay Agent (ip helper-address)
-EIGRP Routing Protocol
-Cisco IOS CLI
+
+-Cisco Packet Tracer
+-DHCP (Dynamic Host Configuration Protocol)
+-DHCP Relay Agent (ip helper-address)
+-EIGRP Routing Protocol
+-Cisco IOS CLI
 
 ## 🔧 Configurations Commands
 
