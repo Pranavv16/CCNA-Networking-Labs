@@ -100,5 +100,5 @@ show vlan brief
 
 ---
 
-Author: Pranav Mahangare
+Author: Pranav Mahangare 
 Domain: Networking | CCNA Practical Labs
