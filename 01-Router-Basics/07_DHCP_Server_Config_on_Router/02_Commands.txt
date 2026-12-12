@@ -1,0 +1,45 @@
+TRUNK AND ACCESS PORT CONFIGURATION COMMANDS
+============================================================================================================================================================
+
+1. SWITCH COMMANDS
+
+enable
+configure terminal
+
+A. TRUNK PORT CONFIGURATION
+
+interface gigaethernet 0/1 
+switchport mode trunk
+exit
+
+B. ACCESS PORT CONFIGURATION
+
+interface range fastethernet 0/1-4
+switchport mode access
+exit
+
+
+
+show interface status
+show interface brief
+show running-configure
+
+
+2. ROUTER CONFIGURATION COMMANDS
+
+enable
+configure terminal
+
+interface fastethernet 0/0
+ip address 10.10.10.1 255.255.255.240
+exit
+
+
+
+show ip interface brief
+show ip interface fastethernet 0/0
+show running-configure
+
+
+
+============================================================================================================================================================end
