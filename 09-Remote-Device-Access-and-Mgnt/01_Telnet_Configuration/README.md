@@ -52,37 +52,37 @@ The topology consists of:
 
 1. Interface Configuration
 
-Configured IP addresses on router interfaces and enabled them using the "no shutdown" command.
+   Configured IP addresses on router interfaces and enabled them using the "no shutdown" command.
 
 2. Static Routing
 
-Configured static routes to establish communication between the HQ and BR1 LAN networks.
+   Configured static routes to establish communication between the HQ and BR1 LAN networks.
 
 HQ Router:
 
-ip route 192.168.1.0 255.255.255.240 215.120.16.2
+   ip route 192.168.1.0 255.255.255.240 215.120.16.2
 
 BR1 Router:
 
-ip route 172.16.0.0 255.255.255.192 215.120.16.1
+   ip route 172.16.0.0 255.255.255.192 215.120.16.1
 
 3. Telnet Configuration
 
-Configured local user authentication and enable password on the BR1 router.
+   Configured local user authentication and enable password on the BR1 router.
 
-username admin secret <password>
-enable secret <password>
+   username admin secret <password>
+   enable secret <password>
 
-line vty 0
- login local
+   line vty 0
+   login local
 
 4. Remote Access Verification
 
-From a PC in the HQ network, executed the following command:
+   From a PC in the HQ network, executed the following command:
 
-telnet 215.120.16.2
+   telnet 215.120.16.2
 
-Entered the configured username and password to establish a remote Telnet session with the BR1 router.
+   Entered the configured username and password to establish a remote Telnet session with the BR1 router.
 
 ## 🧪 Verification Commands
 
@@ -92,9 +92,9 @@ show ip interface brief
 show ip route
 show running-config
 ```
-Connectivity was verified using:
 
-ping <ip-addresss>
+Connectivity was verified using:
+ping < ip-addresss >
 
 ## ✅ Lab Result
 
