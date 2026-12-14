@@ -146,9 +146,11 @@ Through this lab, I gained practical experience in:
 
 ## 📁 Project Files
 
-- "01_Packet_Tracer_Lab.pkt" – Complete Cisco Packet Tracer lab file.
-- "README.md" – Project documentation.
-- "Screenshots/" – Network topology and configuration verification screenshots.
+- `01_Packet_Tracer_Lab.pkt` – Complete Cisco Packet Tracer lab file.
+- `02_Commands.txt` – Configuration commands.
+- `README.md` – Lab documentation.
+- `Screenshots/` – Network topology and configuration verification screenshots.
+- `Simulation_Video/` – Packet tracer simulation video demo.
 
 👨‍💻 Project Status
 
