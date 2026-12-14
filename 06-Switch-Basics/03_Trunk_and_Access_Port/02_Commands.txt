@@ -1,0 +1,38 @@
+TRUNK AND ACCESS PORT INTERFACE CONFIGURATION
+==============================================================
+
+SWITCH:
+
+1.Trunk Port Configuration-
+
+    enable
+    configure terminal
+
+    interface gigaethernet 0/1 
+    switchport mode trunk
+    exit
+
+2.Access Port Configuration- 
+
+    enable 
+    configure terminal
+
+    interface range fastethernet 0/1 - 4 
+    switchport mode access
+    exit
+
+ROUTER:
+
+1.IP Address configuration -
+    enable
+    configure terminal
+
+    interface fastethernet 0/0
+    ip address 10.10.10.1 255.255.255.240
+    no shutdown
+    exit
+
+
+==============================================================
+end
+
