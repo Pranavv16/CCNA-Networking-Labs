@@ -1,0 +1,115 @@
+REMOTE DEVICE ACCESS USING TELNET
+
+==================================================
+
+1. HQ ROUTER (R1) CONFIGURATION:
+
+enable
+configure terminal
+hostname Router1
+
+! Configure LAN Interface
+
+interface fastethernet 0/0
+ip address 172.16.0.1 255.255.255.192
+no shutdown
+exit
+
+! Configure WAN Interface
+
+interface fastethernet 0/1
+ip address 215.120.16.1 255.255.255.252
+no shutdown
+exit
+
+! Configure Static Route
+
+ip route 192.168.1.0 255.255.255.240 215.120.16.2
+
+==================================================
+
+2. BR1 ROUTER (R2) CONFIGURATION:
+
+enable
+configure terminal
+hostname R2
+
+! Configure LAN Interface
+
+interface fastethernet 0/0
+ip address 192.168.1.1 255.255.255.240
+no shutdown
+exit
+
+! Configure WAN Interface
+
+interface fastethernet 0/1
+ip address 215.120.16.2 255.255.255.252
+no shutdown
+exit
+
+! Configure Static Route
+
+ip route 172.16.0.0 255.255.255.192 215.120.16.1
+
+==================================================
+
+3. TELNET CONFIGURATION ON R2:
+
+! Configure Local Username and Password
+username admin secret pune123
+
+! Configure Enable Secret
+enable secret net123
+
+! Configure VTY Line Authentication
+line vty 0
+login local
+exit
+
+==================================================
+
+4. PC IP ADDRESSING:
+
+HQ NETWORK (172.16.0.0/26)
+
+PC0: 172.16.0.2
+PC1: 172.16.0.3
+PC2: 172.16.0.4
+PC3: 172.16.0.5
+PC4: 172.16.0.6
+
+Subnet Mask: 255.255.255.192
+Default Gateway: 172.16.0.1
+
+BR1 NETWORK (192.168.1.0/28)
+
+PC5: 192.168.1.5
+PC6: 192.168.1.4
+PC7: 192.168.1.2
+PC8: 192.168.1.3
+
+Subnet Mask: 255.255.255.240
+Default Gateway: 192.168.1.1
+
+==================================================
+
+5. TELNET REMOTE ACCESS:
+
+! Execute from HQ Network PC
+
+telnet 215.120.16.2
+
+Username: admin
+Password: pune123
+
+! Enter Privileged EXEC Mode
+enable
+
+Password: net123
+
+! Verify Current Configuration
+show running-config
+
+==================================================
+END OF CONFIGURATION
