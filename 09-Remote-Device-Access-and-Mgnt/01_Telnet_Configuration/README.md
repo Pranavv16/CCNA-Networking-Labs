@@ -50,33 +50,33 @@ The topology consists of:
 
 ## 🔧 Configuration Overview
 
-1. INTERFACE CONFIGURATION:
+  1. INTERFACE CONFIGURATION:
 
 Configured IP addresses on router interfaces and enabled them using the "no shutdown" command.
 
-2. STATIC ROUTING:
+  2. STATIC ROUTING:
 
 Configured static routes to establish communication between the HQ and BR1 LAN networks.
 
-A. HQ ROUTER -
+  A. HQ ROUTER -
 
 ip route 192.168.1.0 255.255.255.240 215.120.16.2
 
-B. BR1 ROUTER -
+  B. BR1 ROUTER -
 
 ip route 172.16.0.0 255.255.255.192 215.120.16.1
 
-3. TELNET CONFIGURATION:
+  3. TELNET CONFIGURATION:
 
 Configured local user authentication and enable password on the BR1 router.
 
 username admin secret <password>
 enable secret <password>
 
-line vty 0
+line vty 0 
 login local
 
-4. REMOTE ACCESS VERIFICATION:
+  4. REMOTE ACCESS VERIFICATION:
 
 From a PC in the HQ network, executed the following command:
 telnet 215.120.16.2
