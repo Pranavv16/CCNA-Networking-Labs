@@ -20,9 +20,9 @@ The topology consists of:
 
 ## 🌐 IP Addressing Scheme
 
-|Device| Interface/Host|IP Address| Subnet Mask|
-|----|----|----|
-|R1| Fa0/0| 172.16.0.1| 255.255.255.192|
+| Device | Interface/Host |IP Address| Subnet Mask |
+|----    |            ----|      ----|-------------|
+|R1      | Fa0/0| 172.16.0.1| 255.255.255.192|
 |R1| Fa0/1| 177.240.7.1| 255.255.255.252|
 |R2| Fa0/0| 192.168.1.1| 255.255.255.240|
 |R2| Fa0/1| 177.240.7.2| 255.255.255.252|
@@ -71,7 +71,7 @@ The configuration includes:
 7. Restricting VTY access to SSH using "transport input ssh".
 
 ## Important SSH Commands
-
+```bash
 ip domain-name example.local
 username admin secret <password>
 enable secret <enable-password>
@@ -82,22 +82,25 @@ ip ssh version 2
 line vty 0
  login local
  transport input ssh
+```
 
 ## 🔄 Dynamic Routing Configuration
 
 EIGRP was configured using Autonomous System Number 100 on both routers.
 
 Router R1:
-
+```bash
 router eigrp 100
  network 172.16.0.0
  network 177.240.7.0
+```
 
 Router R2:
-
+```bash
 router eigrp 100
  network 192.168.1.0
  network 177.240.7.0
+```
 
 EIGRP establishes a neighbor relationship over the WAN link and exchanges routing information between both LAN networks.
 
@@ -121,6 +124,7 @@ show ip eigrp neighbors
 show ip ssh
 show ssh
 ```
+
 ## 🎯 Learning Outcomes
 
 Through this lab, I gained practical experience in:
