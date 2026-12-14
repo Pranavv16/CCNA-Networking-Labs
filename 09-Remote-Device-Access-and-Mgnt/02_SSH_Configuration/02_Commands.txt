@@ -1,0 +1,122 @@
+REMOTE DEVICE ACCESS USING SSH
+==================================================
+
+1. ROUTER R1 CONFIGURATION
+
+enable 
+configura terminal
+
+! Configure HQ LAN Interface
+
+interface fastethernet 0/0
+ip address 172.16.0.1 255.255.255.192
+no shutdown
+exit
+
+! Configure WAN Interface
+
+interface fastethernet 0/1
+ip address 177.240.7.1 255.255.255.252
+no shutdown
+exit
+
+! Configure EIGRP Routing
+
+router eigrp 100
+network 172.16.0.0
+network 177.240.7.0
+exit
+
+------------
+
+2. ROUTER R2 CONFIGURATION
+
+enable
+configure terminal
+
+! Configure Branch LAN Interface
+
+interface fastethernet 0/0
+ip address 192.168.1.1 255.255.255.240
+no shutdown
+exit
+
+! Configure WAN Interface
+
+interface fastethernet 0/1
+ip address 177.240.7.2 255.255.255.252
+no shutdown
+exit
+
+! Configure SSH Prerequisites
+
+ip domain-name 7m.local
+username pranav secret <YOUR_PASSWORD>
+enable secret <YOUR_ENABLE_PASSWORD>
+
+! Generate RSA Keys
+
+crypto key generate rsa
+! Key modulus: 1024 bits
+
+! Enable SSH Version 2
+
+ip ssh version 2
+
+! Configure Console Authentication
+
+line console 0
+login local
+exit
+
+! Configure Auxiliary Authentication
+
+line aux 0
+login local
+exit
+
+! Configure VTY Authentication
+
+line vty 0
+login local
+transport input ssh
+exit
+
+! Configure EIGRP Routing
+
+router eigrp 100
+network 192.168.1.0
+network 177.240.7.0
+exit
+
+------------
+
+3. VERIFICATION COMMANDS
+
+
+show ip interface brief
+show ip route
+show ip eigrp neighbors
+show ssh
+
+------------
+
+4. REMOTE SSH ACCESS
+
+
+! From HQ PC, connect to Branch Router R2
+
+ssh -l pranav 192.168.1.1
+
+! Enter the configured local username password.
+
+! Enter privileged EXEC mode
+
+enable
+
+! Enter global configuration mode
+
+configure terminal
+
+==================================================
+END OF CONFIGURATION
