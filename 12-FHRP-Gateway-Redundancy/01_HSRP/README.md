@@ -1,136 +1,122 @@
-# HSRP Gateway Redundancy Using Cisco Packet Tracer
+# HSRP (Hot Standby Router Protocol) Lab
 
 ## 📌 Project Overview
 
-This project demonstrates the implementation of Hot Standby Router Protocol (HSRP) for gateway redundancy using Cisco Packet Tracer.
+In this lab, I configured HSRP (Hot Standby Router Protocol) using Cisco routers in Cisco Packet Tracer to implement gateway redundancy and improve network availability.
 
-The primary objective of this lab is to understand how network availability can be improved by configuring redundant default gateways. Two routers are configured with HSRP, where one router operates as the Active Router and the other as the Standby Router.
+The main objective of this lab was to understand how HSRP provides a backup default gateway when the primary router becomes unavailable.
 
-The lab also incorporates Enhanced Interior Gateway Routing Protocol (EIGRP) to enable dynamic routing between the routers.
+I configured two routers (Router1 and Router2) connected to a common LAN through two switches. Router1 was configured as the Active Router, while Router2 was configured as the Standby Router.
 
-## 🎯 Project Objectives
+A virtual IP address was configured and shared between both routers, allowing end devices to use a single default gateway without depending on a specific physical router.
 
-Understand the working principles of HSRP.
-Configure Active and Standby gateway routers.
-Implement gateway redundancy using a virtual IP address.
-Configure HSRP priority and preemption.
-Implement EIGRP for dynamic routing.
-Understand how first-hop redundancy improves network availability.
+## 🎯 Objectives
+
+- Understand the working principle of HSRP.
+- Configure an HSRP group between two routers.
+- Configure a virtual IP address for gateway redundancy.
+- Set HSRP priority to elect the Active Router.
+- Configure the preempt feature.
+- Understand Active and Standby router roles.
+- Configure EIGRP for dynamic routing between routers.
+- Verify network connectivity using ping commands.
 
 ## 🖥️ Network Topology
 
-The network topology consists of:
+The lab consists of:
 
-3 Routers (Router1, Router2, Router3)
-2 Switches
-4 End Devices (Laptops)
-1 Server
+- 3 Cisco Routers (Router1, Router2, Router3)
+- 2 Switches
+- 4 End Devices (Laptops)
+- 1 Server
 
-## 🌐 IP Addressing Scheme
-| Device	| Interface	| IP Address |
-| ------- | --------- | ---------- |
-| Router1	| Fa0/0	    |  10.0.0.1  | 
-| Router1	| Fa0/1	    |  12.0.0.1  |
-| Router2	| Fa0/0	    |  10.0.0.2  |
-| Router2	| Fa0/1	    |  11.0.0.1  |
-| Router3	| Fa0/0	    |  12.0.0.2  |
-| Router3	| Fa0/1	    |  11.0.0.2  |
-| Router3	| Fa1/0	    |  13.0.0.1  |
+Router1 and Router2 provide redundant gateway services for the LAN, while Router3 provides connectivity to the external network.
 
-LAN Network: 10.0.0.0/28
+## ⚙️ HSRP Configuration Details
 
-HSRP Virtual Gateway: 10.0.0.10
+|Parameter| Configuration|
+|----|----|
+|HSRP Group| 1|
+|Virtual IP Address| 10.0.0.10|
+|Router1 IP| 10.0.0.1|
+|Router2 IP| 10.0.0.2|
+|Router1 Priority| 150|
+|Router2 Priority| 100|
+|Active Router| Router1|
+|Standby Router| Router2|
+|Preempt| Enabled|
 
-## ⚙️ HSRP Configuration
+## 🔧 Key Configurations
 
-HSRP is configured between Router1 and Router2 on their LAN-facing interfaces.
+Router1 (Active Router):
 
-Router1:
-```bash
-interface fastethernet 0/0
- standby 1 ip 10.0.0.10
- standby 1 priority 150
- standby 1 preempt
-```
+- Configured HSRP Group 1.
+- Assigned virtual IP address 10.0.0.10.
+- Configured priority 150.
+- Enabled preempt.
 
-Router2:
+Router2 (Standby Router):
 
-```bash
-interface fastethernet 0/0
- standby 1 ip 10.0.0.10
- standby 1 priority 100
- standby 1 preempt
-```
+- Configured the same HSRP Group 1.
+- Assigned the same virtual IP address 10.0.0.10.
+- Configured priority 100.
+- Enabled preempt.
 
-Router1 – Active Router
-Parameter	Configuration
-Interface	FastEthernet0/0
-IP Address	10.0.0.1
-HSRP Group	1
-Priority	150
-Preemption	Enabled
-Virtual IP	10.0.0.10
-HSRP State	Active
+Dynamic Routing:
 
-Router2 – Standby Router
-Parameter	Configuration
-Interface	FastEthernet0/0
-IP Address	10.0.0.2
-HSRP Group	1
-Priority	100
-Preemption	Enabled
-Virtual IP	10.0.0.10
-HSRP State	Standby
+- Configured EIGRP with Autonomous System Number 500.
+- Established EIGRP neighbor relationships between the routers.
+- Advertised the connected networks.
 
-## 🔍 Verification Commands
+## 🧪 Verification and Testing
 
-The following Cisco IOS commands are useful for verifying the configuration:
+I performed the following verification commands and connectivity tests:
 
+HSRP Verification:
 ```bash
 show standby brief
-show running-config
 ```
-The show standby brief command confirms the HSRP status.
 
-## 📂 Project Structure
-text
-HSRP-Gateway-Redundancy-Lab/
-│
-├── 01_Packet_Tracer_Lab.pkt
-│
-├── Screenshots/
-│    ├── 01_Network_Topology.png
-│    ├── 02_R1_HSRP_Active.png
-│    ├── 03_R2_HSRP_Standby.png
-|    ├── 04_R3_Config.png
-│    └── 05_Ping_Verification.png
-│
-├── Simulation_Video/
-|    └──HSRP_Gateway_Redundancy_Demo.mp4
-│
-└── README.md
+Interface Verification:
+```bash
+show ip interface brief
+```
 
-## 🛠️ Tools & Technologies
-Cisco Packet Tracer
-Cisco IOS
-HSRP
-EIGRP
-IP Addressing and Subnetting
-Networking Fundamentals
+EIGRP Verification:
+```bash
+show ip eigrp neighbors
+```
 
-## 📚 Key Learning Outcomes
+Connectivity Testing:
+```bash 
+ping < ip-address >
+```
 
-Through this hands-on lab, I gained practical experience in:
+The verification output confirmed that Router1 was operating as the Active Router and Router2 was operating as the Standby Router.
 
-Configuring HSRP for first-hop gateway redundancy.
-Understanding Active and Standby router roles.
-Implementing HSRP priority and preemption.
-Configuring EIGRP dynamic routing.
-Understanding virtual IP addresses in gateway redundancy.
-Working with Cisco IOS command-line configurations.
-Understanding the importance of network availability and fault tolerance.
+Successful ping replies also demonstrated connectivity from the end devices to the tested network destinations.
 
-This project was created as part of my hands-on learning journey in Computer Networking and Cisco networking technologies.
+## 📚 Key Learnings
 
-Author : Pranav Mahangare 
-Domain : CCNA
+Through this lab, I gained practical experience with:
+
+- First Hop Redundancy Protocols (FHRP).
+- HSRP Active and Standby router election.
+- HSRP priority and preemption.
+- Virtual IP addresses and default gateway redundancy.
+- EIGRP dynamic routing configuration.
+- Network connectivity verification and troubleshooting.
+
+## 🛠️ Tools Used
+
+- Cisco Packet Tracer 9.0.1
+- Cisco IOS CLI
+- HSRP
+- EIGRP
+
+👨‍💻 Project Type
+
+Hands-on Networking Lab | Gateway Redundancy | Cisco Routing and Switching
+Author: Pranav Mahangare
+
+This project was created as part of my practical learning journey in Network Engineering.
