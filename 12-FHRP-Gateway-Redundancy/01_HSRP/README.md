@@ -116,7 +116,6 @@ Through this lab, I gained practical experience with:
 
 👨‍💻 Project Type
 
-Hands-on Networking Lab | Gateway Redundancy | Cisco Routing and Switching
-Author: Pranav Mahangare
+Author : Pranav Mahangare | Hands-on Networking Lab | Gateway Redundancy | Cisco Routing and Switching
 
 This project was created as part of my practical learning journey in Network Engineering.
